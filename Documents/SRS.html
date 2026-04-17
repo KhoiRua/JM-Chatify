@@ -1,0 +1,744 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>SRS</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="33c0e759-5cc8-8044-9683-c079365380d4" class="page sans"><header><h1 class="page-title" dir="auto">SRS</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h1 id="92df975f-4355-41f9-81ec-731cb47950da" class="">Software Requirements Specification — AI Chatbot Lite</h1></div><div style="display:contents" dir="auto"><p id="8259f22a-a6dc-4d29-8a10-83836ee10b53" class=""><strong>Project:</strong> AI Chatbot Lite (Chatify / AI Assistant)</p></div><div style="display:contents" dir="auto"><p id="7f92f595-9621-4c2d-991b-da4026cc645e" class=""><strong>Platform:</strong> Android (Kotlin, Jetpack Compose)</p></div><div style="display:contents" dir="auto"><p id="0c8954e1-64d6-4291-a92e-f0fb493d4b99" class=""><strong>Design source:</strong> <a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=4-2054">Figma — AI Chatbot Lite</a></p></div><div style="display:contents" dir="auto"><p id="7b2ddbc8-4c99-441c-b060-08acfaba468e" class=""><strong>Version:</strong> 1.0 — 2026-04-08</p></div><div style="display:contents" dir="auto"><p id="21660a39-d6c7-4928-b16f-dc9db570e5ba" class=""><strong>Author:</strong> JellyStudio</p></div><div style="display:contents" dir="auto"><hr id="23cac311-b1ca-48c2-8095-b97e937f0eae"/></div><div style="display:contents" dir="auto"><h2 id="256f0227-20cd-4f38-9c02-d0c34d147238" class="">1. Introduction</h2></div><div style="display:contents" dir="auto"><h3 id="837ab4e9-964d-420d-8a30-7a420d0b14c9" class="">1.1 Purpose</h3></div><div style="display:contents" dir="auto"><div><div style="display:contents" dir="auto"><p id="ef61786e-1267-40e8-93ac-3cf4991f0f96" class="">Tài liệu này mô tả yêu cầu phần mềm (SRS) cho ứng dụng <strong>AI Chatbot Lite</strong> — một ứng dụng Android cho phép người dùng trò chuyện với nhiều mô hình AI, tạo AI Profile tuỳ biến, gửi kèm ảnh/tệp và quản lý các AI Profile. Tài liệu phục vụ đội ngũ phát triển, QA, thiết kế và các bên liên quan làm căn cứ triển khai, kiểm thử và nghiệm thu sản phẩm.</p></div></div></div><div style="display:contents" dir="auto"><h3 id="45901771-5600-41fc-afbb-50264f4541ed" class="">1.2 Scope</h3></div><div style="display:contents" dir="auto"><p id="418667ee-0dec-40bf-bd0f-6f6b9298ad4a" class="">Ứng dụng cung cấp:</p></div><div style="display:contents" dir="auto"><ul id="290dc155-fdd0-4831-820e-007aad53e2c4" class="bulleted-list"><li style="list-style-type:disc">Onboarding đa ngôn ngữ, giới thiệu tính năng</li></ul></div><div style="display:contents" dir="auto"><ul id="9246b53a-7fe9-4596-9af1-f6a6a5205952" class="bulleted-list"><li style="list-style-type:disc">Giao diện chat với nhiều AI model, hỗ trợ đính kèm ảnh / media / chụp ảnh.</li></ul></div><div style="display:contents" dir="auto"><ul id="c287bf8d-a37e-4cfd-aeba-0ae266552140" class="bulleted-list"><li style="list-style-type:disc">Tạo và quản lý <strong>AI Profile</strong> (persona tuỳ biến — còn gọi là &quot;AI Skill&quot; ở một vài màn hình Figma).</li></ul></div><div style="display:contents" dir="auto"><ul id="a3c91633-e80d-41f7-8e4f-c88d9dd8bd26" class="bulleted-list"><li style="list-style-type:disc">Giới hạn tin nhắn miễn phí (tạm thời là 2 lượt lúc mời app, có remote config), nâng cấp qua <strong>IAP (In-App Purchase)</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="a695808d-a729-4577-adac-b09f99c130f5" class="bulleted-list"><li style="list-style-type:disc">Cá nhân hoá giao diện (ngôn ngữ), quản lý hội thoại.</li></ul></div><div style="display:contents" dir="auto"><ul id="02fa39d5-94a2-43bf-908a-4272b27a0ceb" class="bulleted-list"><li style="list-style-type:disc">Tích hợp quảng cáo (Native Full Screen) theo chuẩn JellyStudio.</li></ul></div><div style="display:contents" dir="auto"><p id="e51f8ac9-dd57-488f-87f1-b912714077da" class="">Không nằm trong phạm vi v1.0: đồng bộ cloud, chat giọng nói, đa thiết bị, web/iOS.</p></div><div style="display:contents" dir="auto"><h3 id="1c37323f-ddd8-427a-950b-a260c8851ba2" class="">1.3 Definitions &amp; Acronyms</h3></div><div style="display:contents" dir="ltr"><table id="9223d3fa-f979-48be-8ac1-820e19932828" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="fb0b2187-f97d-4021-96c6-12f3a1d446e2"><th id="BqHM" class="simple-table-header-color simple-table-header">Thuật ngữ</th><th id="AV=o" class="simple-table-header-color simple-table-header">Ý nghĩa</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="62779081-22f8-480d-a96f-20717b5f7dd0"><td id="BqHM" class="">AI Profile</td><td id="AV=o" class="">Persona AI tuỳ biến do người dùng tạo (tên, avatar, mô tả, system prompt, model mặc định). Figma gọi là &quot;AI Skill&quot; ở màn Settings Management nhưng <strong>bản chất là cùng một thực thể</strong>; SRS và code dùng thống nhất tên <strong>AI Profile</strong>.</td></tr></div><div style="display:contents" dir="ltr"><tr id="87f8defb-baef-4d7b-91ec-97449f494be2"><td id="BqHM" class="">Conversation</td><td id="AV=o" class="">Một phiên hội thoại giữa người dùng và AI (trước đây gọi là &quot;Thread&quot; trong Figma)</td></tr></div><div style="display:contents" dir="ltr"><tr id="0229a724-2520-46a5-955f-c7618b0e08cb"><td id="BqHM" class="">IAP</td><td id="AV=o" class="">In-App Purchase (mua trong ứng dụng)</td></tr></div><div style="display:contents" dir="ltr"><tr id="de457261-a551-4cad-988a-4376df8580d2"><td id="BqHM" class="">Paywall</td><td id="AV=o" class="">Màn hình nâng cấp trả phí</td></tr></div><div style="display:contents" dir="ltr"><tr id="6ba945af-05ee-4495-a244-05adbd921d89"><td id="BqHM" class="">Native Ad</td><td id="AV=o" class="">Quảng cáo dạng native full-screen</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h3 id="3298a588-8b05-4f6d-be6b-757757590bdc" class="">1.4 References</h3></div><div style="display:contents" dir="auto"><ul id="f593f683-13c1-424c-989b-2f20c8a3242f" class="bulleted-list"><li style="list-style-type:disc">Figma design file (link ở trên)</li></ul></div><div style="display:contents" dir="auto"><ul id="614f6180-8c0d-48b0-ac61-1092e8555825" class="bulleted-list"><li style="list-style-type:disc">JellyStudio Android project template</li></ul></div><div style="display:contents" dir="auto"><ul id="6b78c09e-6f4c-4fcf-856c-5f660a5d93af" class="bulleted-list"><li style="list-style-type:disc">Google Play Billing, AdMob Mediation guidelines</li></ul></div><div style="display:contents" dir="auto"><hr id="5adcc4ee-ff90-4408-9475-d5b426b1e3d9"/></div><div style="display:contents" dir="auto"><h2 id="c0ae48ca-89f6-4d09-94ff-5cf6b8148e84" class="">2. Overall Description</h2></div><div style="display:contents" dir="auto"><h3 id="33515aa9-fd07-478d-be6d-1cc373187891" class="">2.1 Product Perspective</h3></div><div style="display:contents" dir="auto"><p id="138a9293-8b5c-4dc2-a97a-c40bf888ca34" class="">Ứng dụng standalone trên Android, gọi LLM qua API của bên thứ ba (OpenAI / Gemini / Claude — cấu hình qua Remote Config). Lưu trữ cục bộ bằng Room (AI Profile, Conversation, Message). Kiến trúc Clean Architecture + Hilt DI + Jetpack Compose theo chuẩn JellyStudio.</p></div><div style="display:contents" dir="auto"><h3 id="79105b48-3e7a-4858-b6c4-8dd24e13ded6" class="">2.2 Product Functions (tóm tắt)</h3></div><div style="display:contents" dir="auto"><ol type="1" id="5f18704c-5181-4112-b26d-bd22337618e3" class="numbered-list" start="1"><li>Onboarding &amp; chọn ngôn ngữ.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="8e778f32-1226-4631-a58f-4f0a26011c9d" class="numbered-list" start="2"><li>Chat với AI (new conversation, chọn model, gợi ý AI Profile).</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="9ff1ad13-a3a4-4e1f-8449-7509a8e24d71" class="numbered-list" start="3"><li>Đính kèm ảnh / chụp ảnh.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1a71f9dd-066e-4b5f-b24f-a6dd50fc858e" class="numbered-list" start="4"><li>Tạo &amp; quản lý AI Profile (CRUD) — còn gọi là &quot;AI Skill&quot; trên một số màn hình Figma.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="bdcbc96e-b1e2-4f6f-8be8-875f2ac1406c" class="numbered-list" start="5"><li>Giới hạn free-tier &amp; nâng cấp IAP.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="7b269613-e971-4f09-b5a8-2b252775149e" class="numbered-list" start="6"><li>Personalization (theme, language).</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="30133a1f-26e8-41df-9ca8-c0739ff62cdc" class="numbered-list" start="7"><li>Menu, thoát ứng dụng, dialog hệ thống.</li></ol></div><div style="display:contents" dir="auto"><h3 id="e5845a86-2c2f-48bf-b0af-0065592db9b9" class="">2.3 User Classes</h3></div><div style="display:contents" dir="auto"><ul id="39da6f30-364c-4560-ab4a-014b7eb974a3" class="bulleted-list"><li style="list-style-type:disc"><strong>Free User:</strong> dùng chat cơ bản, bị giới hạn số tin nhắn (2 lần free cho user đầu tiên cài app).</li></ul></div><div style="display:contents" dir="auto"><ul id="3c67d605-1610-4ef2-8936-ae2fcc7ab599" class="bulleted-list"><li style="list-style-type:disc"><strong>Premium User:</strong> mua IAP, bỏ giới hạn, ẩn quảng cáo, mở khoá model cao cấp.</li></ul></div><div style="display:contents" dir="auto"><ul id="19f02b7c-f112-422c-97d7-f24f7602b94a" class="bulleted-list"><li style="list-style-type:disc"><strong>First-time User:</strong> đi qua luồng onboarding.</li></ul></div><div style="display:contents" dir="auto"><h3 id="b29e2b8c-c0ae-4778-a6d7-b0b315e0d428" class="">2.4 Operating Environment</h3></div><div style="display:contents" dir="auto"><ul id="479f935f-9694-4567-85c8-26a3039765e5" class="bulleted-list"><li style="list-style-type:disc">Android 6.0 (API 23) trở lên.</li></ul></div><div style="display:contents" dir="auto"><ul id="34bfa0f1-5546-4d65-b779-3c1a1b3ec8eb" class="bulleted-list"><li style="list-style-type:disc">Kết nối Internet bắt buộc cho các lệnh gọi AI.</li></ul></div><div style="display:contents" dir="auto"><ul id="d90d8c81-5469-494d-be7b-2b2609a3a118" class="bulleted-list"><li style="list-style-type:disc">Kích thước thiết kế chuẩn: 360 × 760 dp.</li></ul></div><div style="display:contents" dir="auto"><h3 id="4cd810ce-435c-46b5-8892-1cc6276b74b1" class="">2.5 Design &amp; Implementation Constraints</h3></div><div style="display:contents" dir="auto"><ul id="51c34cbf-a888-41b2-9bc5-d0c3ceaa9ff3" class="bulleted-list"><li style="list-style-type:disc">Kotlin + Jetpack Compose (Material 3).</li></ul></div><div style="display:contents" dir="auto"><ul id="4120ac12-df16-4064-8bac-2ece94f406c5" class="bulleted-list"><li style="list-style-type:disc">Clean Architecture, Hilt, Coroutines/Flow, Room, Retrofit, Coil.</li></ul></div><div style="display:contents" dir="auto"><ul id="d9068484-de6c-403c-8d7b-c9ab04e672b6" class="bulleted-list"><li style="list-style-type:disc">Tuân theo chuẩn package/module của JellyStudio Android template.</li></ul></div><div style="display:contents" dir="auto"><ul id="3f75783b-b094-4a82-8da1-8923a846dcc2" class="bulleted-list"><li style="list-style-type:disc">Tích hợp AdMob Mediation + Firebase Remote Config + Google Play Billing.</li></ul></div><div style="display:contents" dir="auto"><h3 id="532f5606-ef8d-41c0-897d-c1b105bfbb2e" class="">2.6 Assumptions &amp; Dependencies</h3></div><div style="display:contents" dir="auto"><ul id="335fa622-7551-4ab2-b485-a3d101e0b6ed" class="bulleted-list"><li style="list-style-type:disc">API LLM cung cấp bởi bên thứ ba, có rate limit.</li></ul></div><div style="display:contents" dir="auto"><ul id="a4f50eae-7440-4788-b32a-8d0cd324f5fe" class="bulleted-list"><li style="list-style-type:disc">Người dùng có tài khoản Google để thanh toán IAP.</li></ul></div><div style="display:contents" dir="auto"><hr id="bc520797-ce76-4cf8-8561-c1707f989473"/></div><div style="display:contents" dir="auto"><h2 id="7ed2e803-46dc-484d-8a22-148638aa79bb" class="">3. Screen Inventory (từ Figma)</h2></div><div style="display:contents" dir="auto"><p id="1c69ce15-1bbe-448b-bf80-94f34fede3e0" class="">Dưới đây là danh sách các màn hình (frame) trích xuất từ file Figma, nhóm theo tính năng.</p></div><div style="display:contents" dir="auto"><h3 id="3d473113-0a59-409c-9392-2005701f3e76" class="">3.1 Onboarding &amp; First Run</h3></div><div style="display:contents" dir="ltr"><table id="bdb78f3a-4a80-4f03-8cfd-0049ca19e0a1" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="7d8d9bc7-3850-4622-8535-6911d82cbc19"><th id="_H:s" class="simple-table-header-color simple-table-header">#</th><th id="oUCh" class="simple-table-header-color simple-table-header">Screen</th><th id="on~N" class="simple-table-header-color simple-table-header">Figma Url</th><th id="AY;m" class="simple-table-header-color simple-table-header">Mô tả</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="7b09ceed-979a-465c-8691-0f3d0c6d8aae"><td id="_H:s" class="">1</td><td id="oUCh" class="">Splash Screen</td><td id="on~N" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=10-2055&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=10-2055&amp;m=dev</a></td><td id="AY;m" class="">Logo Chatify / AI Assistant, khởi động app</td></tr></div><div style="display:contents" dir="ltr"><tr id="bc05830b-10c7-4421-bac8-4d7d2ae4af69"><td id="_H:s" class="">2</td><td id="oUCh" class="">Select Language</td><td id="on~N" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=92-2003&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=92-2003&amp;m=dev</a></td><td id="AY;m" class="">Chọn ngôn ngữ lần đầu</td></tr></div><div style="display:contents" dir="ltr"><tr id="8d8d3495-93aa-4219-91a6-a0628561ea9b"><td id="_H:s" class="">3</td><td id="oUCh" class="">Onboarding 01</td><td id="on~N" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=171-3610&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=171-3610&amp;m=dev</a></td><td id="AY;m" class="">Giới thiệu tính năng 1</td></tr></div><div style="display:contents" dir="ltr"><tr id="f930eb4d-972f-4bbe-b7c8-cd4c40933792"><td id="_H:s" class="">4</td><td id="oUCh" class="">Onboarding 02</td><td id="on~N" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=171-3942&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=171-3942&amp;m=dev</a></td><td id="AY;m" class="">Giới thiệu tính năng 2</td></tr></div><div style="display:contents" dir="ltr"><tr id="85754362-275b-4c91-9f51-306625a11fca"><td id="_H:s" class="">5</td><td id="oUCh" class="">Native Ads – Full Screen</td><td id="on~N" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=171-4063&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=171-4063&amp;m=dev</a></td><td id="AY;m" class="">Vị trí quảng cáo native full-screen</td></tr></div><div style="display:contents" dir="ltr"><tr id="034e09d7-825d-49d9-8aab-5d398ac39c00"><td id="_H:s" class="">6</td><td id="oUCh" class="">Onboarding 03</td><td id="on~N" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=171-3997&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=171-3997&amp;m=dev</a></td><td id="AY;m" class="">Giới thiệu tính năng 3</td></tr></div><div style="display:contents" dir="ltr"><tr id="da8e245d-2fa8-4149-8d48-44243baffde5"><td id="_H:s" class="">7</td><td id="oUCh" class="">Full Screen Notification 01</td><td id="on~N" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=176-3827&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=176-3827&amp;m=dev</a></td><td id="AY;m" class="">Giới thiệu tính năng buổi sáng</td></tr></div><div style="display:contents" dir="ltr"><tr id="ee7ee549-8d5d-4698-aac2-14f931eaf3ee"><td id="_H:s" class="">8</td><td id="oUCh" class="">Full Screen Notification 02</td><td id="on~N" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=176-4095&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=176-4095&amp;m=dev</a></td><td id="AY;m" class="">Giới thiệu tính năng buổi chiều</td></tr></div><div style="display:contents" dir="ltr"><tr id="b55e91dc-13cf-48db-8a85-881ebe797470"><td id="_H:s" class="">9</td><td id="oUCh" class="">Full Screen Notification 03</td><td id="on~N" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=176-4256&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=176-4256&amp;m=dev</a></td><td id="AY;m" class="">Giới thiệu tính năng buổi tối</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h3 id="0c75ae07-acc8-4605-9821-3ffc649c1e3b" class="">3.2 Chat (Core)</h3></div><div style="display:contents" dir="ltr"><table id="04ca5994-6efc-499f-8144-92c8af3ecbac" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="30b4a28c-f24a-41d8-8157-b1aad0ba5064"><th id="CFqt" class="simple-table-header-color simple-table-header">#</th><th id="S]xc" class="simple-table-header-color simple-table-header">Screen</th><th id="~uOL" class="simple-table-header-color simple-table-header">Figma Url</th><th id="om@[" class="simple-table-header-color simple-table-header" style="width:222px">Mô tả</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="fb3c499c-fb13-4c42-b459-a0144f1cc042"><td id="CFqt" class="">10</td><td id="S]xc" class="">New Conversation (Blank)</td><td id="~uOL" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=10-6457&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=10-6457&amp;m=dev</a></td><td id="om@[" class="" style="width:222px">Màn hình chat trống, có &quot;Select AI Profile&quot; và các suggestion cards. Tại thời điểm này chưa tạo conversation mới trong database, mặc định ID của conversation này sẽ là -1, khi user bắt đầu chat thành công thì mới tạo new conversation trong database</td></tr></div><div style="display:contents" dir="ltr"><tr id="a6f1dc2c-7bba-4592-8b97-e1d5b699f191"><td id="CFqt" class="">11</td><td id="S]xc" class="">New Conversation (Blank - Inputting)</td><td id="~uOL" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=92-3022&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=92-3022&amp;m=dev</a></td><td id="om@[" class="" style="width:222px">Trạng thái đang nhập, chưa gửi</td></tr></div><div style="display:contents" dir="ltr"><tr id="31059f93-18fa-46c8-88de-f245c94dcb67"><td id="CFqt" class="">12</td><td id="S]xc" class="">New Conversation (Start)</td><td id="~uOL" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=34-554&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=34-554&amp;m=dev</a></td><td id="om@[" class="" style="width:222px">Hội thoại đang diễn ra</td></tr></div><div style="display:contents" dir="ltr"><tr id="48127979-1b18-4e65-9e8d-e5bb105a4dc1"><td id="CFqt" class="">13</td><td id="S]xc" class="">New Conversation (with image &amp; attachment)</td><td id="~uOL" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=92-5334&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=92-5334&amp;m=dev</a></td><td id="om@[" class="" style="width:222px">Chat có đính kèm ảnh / tệp</td></tr></div><div style="display:contents" dir="ltr"><tr id="a05aa707-af70-4099-af7f-becd9f59c144"><td id="CFqt" class="">14</td><td id="S]xc" class="">New Conversation (Reach The Limit)</td><td id="~uOL" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=1679-5836&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=1679-5836&amp;m=dev</a></td><td id="om@[" class="" style="width:222px">Hết lượt tin nhắn free, muốn xem phải xem rewarded ads/ có IAP</td></tr></div><div style="display:contents" dir="ltr"><tr id="236b341c-6455-4f2c-9457-b7bd3c54cf0f"><td id="CFqt" class="">15</td><td id="S]xc" class="">New Conversation (Changed AI Model)</td><td id="~uOL" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=176-3612&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=176-3612&amp;m=dev</a></td><td id="om@[" class="" style="width:222px">Sau khi đổi model</td></tr></div><div style="display:contents" dir="ltr"><tr id="af23aea6-827b-4978-b920-c742105ff429"><td id="CFqt" class="">16</td><td id="S]xc" class="">Select AI Model</td><td id="~uOL" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=174-2392&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=174-2392&amp;m=dev</a></td><td id="om@[" class="" style="width:222px">Bottom sheet / màn chọn model</td></tr></div><div style="display:contents" dir="ltr"><tr id="10c34838-7017-483f-9226-fa3672da0afe"><td id="CFqt" class="">17</td><td id="S]xc" class="">New Conversation with AI Profile</td><td id="~uOL" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=10-6457&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=10-6457&amp;m=dev</a></td><td id="om@[" class="" style="width:222px">Khi user click vào 1 trong các AI profile ở màn Blank thì sẽ gắn AI profile đó cho conversation hiện tại</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h3 id="5cf07be8-aec7-4662-ad98-31dde6bd086a" class="">3.3 AI Profiles</h3></div><div style="display:contents" dir="auto"><blockquote id="12401b34-058d-4430-8315-76cfc99130b9" class=""><strong>Ghi chú:</strong> Figma dùng hai tên gọi &quot;AI Profile&quot; (ở màn Build) và &quot;AI Skill&quot; (ở Settings Management) cho cùng một thực thể. SRS và code dùng thống nhất <strong>AI Profile</strong>.</blockquote></div><div style="display:contents" dir="ltr"><table id="c91b99ec-609d-49b3-a9b5-3b4afce9a049" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="24954828-6d00-45ce-9f0b-c2905388e373"><th id="WV[K" class="simple-table-header-color simple-table-header">#</th><th id="A}:P" class="simple-table-header-color simple-table-header" style="width:186.15625px">Screen</th><th id="_hj^" class="simple-table-header-color simple-table-header" style="width:177.203125px">Figma Url</th><th id="~UB}" class="simple-table-header-color simple-table-header" style="width:246.640625px">Mô tả</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="25111f59-c1bd-4717-a8b4-2e4e0cbdcf42"><td id="WV[K" class="">18</td><td id="A}:P" class="" style="width:186.15625px">Build AI Profile (Empty)</td><td id="_hj^" class="" style="width:177.203125px"><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=35-1107&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=35-1107&amp;m=dev</a></td><td id="~UB}" class="" style="width:246.640625px">Form tạo AI Profile, chưa điền</td></tr></div><div style="display:contents" dir="ltr"><tr id="576525a9-6471-4245-a0b7-715d5ec19e79"><td id="WV[K" class="">19</td><td id="A}:P" class="" style="width:186.15625px">Build AI Profile (Filled)</td><td id="_hj^" class="" style="width:177.203125px"><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=37-899&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=37-899&amp;m=dev</a></td><td id="~UB}" class="" style="width:246.640625px">Form tạo AI Profile, đã điền</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h3 id="a612aa16-d73e-4da2-8022-2e63559a7021" class="">3.4 Media &amp; Attachments</h3></div><div style="display:contents" dir="ltr"><table id="d2084cbc-477d-4f58-a21e-d835252e4e1d" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="ae29ba58-c838-4fd8-a7b3-78345a915a33"><th id="{L:~" class="simple-table-header-color simple-table-header">#</th><th id="aDdI" class="simple-table-header-color simple-table-header">Screen</th><th id="XUab" class="simple-table-header-color simple-table-header">Figma Url</th><th id="d=|N" class="simple-table-header-color simple-table-header">Mô tả</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="692bc189-9a94-4ac3-883f-34c211023bc1"><td id="{L:~" class="">20</td><td id="aDdI" class="">Select Media</td><td id="XUab" class=""></td><td id="d=|N" class="">Picker ảnh từ thư viện (dùng intent hệ thống)</td></tr></div><div style="display:contents" dir="ltr"><tr id="71371f7a-f08f-4823-9893-a6727218c241"><td id="{L:~" class="">23</td><td id="aDdI" class="">Take Photo</td><td id="XUab" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=1662-5203&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=1662-5203&amp;m=dev</a></td><td id="d=|N" class="">Chụp ảnh bằng camera</td></tr></div><div style="display:contents" dir="ltr"><tr id="6d76bbbd-7e35-410a-a280-f6252d3b50ad"><td id="{L:~" class="">24</td><td id="aDdI" class="">Take Photo (No Permission)</td><td id="XUab" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=1662-5075&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=1662-5075&amp;m=dev</a></td><td id="d=|N" class="">Từ chối quyền camera</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h3 id="cc666562-c303-4852-9c71-df9a287be59e" class="">3.5 Settings</h3></div><div style="display:contents" dir="ltr"><table id="5bd5329e-601b-49a8-a845-713714829d70" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="c3304e77-13c6-47aa-aeb7-cd5f5f88c07c"><th id="crc?" class="simple-table-header-color simple-table-header">#</th><th id="LdXM" class="simple-table-header-color simple-table-header">Screen</th><th id="Q~:o" class="simple-table-header-color simple-table-header">Figma Node</th><th id="TG^_" class="simple-table-header-color simple-table-header">Mô tả</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="ee9c88c8-b31b-4944-9034-32db0e61c5ab"><td id="crc?" class="">25</td><td id="LdXM" class="">Setting</td><td id="Q~:o" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=1496-3324&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=1496-3324&amp;m=dev</a></td><td id="TG^_" class="">Màn hình cài đặt gốc</td></tr></div><div style="display:contents" dir="ltr"><tr id="31f00ce5-a206-4e39-ab5c-fd7c759589cd"><td id="crc?" class="">26</td><td id="LdXM" class="">Setting / Personalization</td><td id="Q~:o" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=1497-2937&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=1497-2937&amp;m=dev</a></td><td id="TG^_" class="">Cá nhân hoá AI (luôn đi kèm mỗi lần call API)</td></tr></div><div style="display:contents" dir="ltr"><tr id="aee61c0a-5d0e-4c37-a918-b95ee95b52a0"><td id="crc?" class="">27</td><td id="LdXM" class="">Setting / AI Profile Management</td><td id="Q~:o" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=1496-3674&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=1496-3674&amp;m=dev</a></td><td id="TG^_" class="">Danh sách AI Profiles (Figma đặt tên là &quot;AI Skill Management&quot;)</td></tr></div><div style="display:contents" dir="ltr"><tr id="84ec2935-0604-4aa8-b0a9-dd7b3434748a"><td id="crc?" class="">28</td><td id="LdXM" class="">AI Profile — Delete dialog</td><td id="Q~:o" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=1501-8655&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=1501-8655&amp;m=dev</a></td><td id="TG^_" class="">Dialog confirm delete AI profile</td></tr></div><div style="display:contents" dir="ltr"><tr id="a534028d-4b79-499c-8a78-572efdb80f88"><td id="crc?" class="">29</td><td id="LdXM" class="">AI Profile — Edit</td><td id="Q~:o" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=1498-5600&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=1498-5600&amp;m=dev</a></td><td id="TG^_" class="">Chỉnh sửa AI Profile</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h3 id="28f76e01-1bd1-4bfc-82c5-742b23af5501" class="">3.6 Monetization (IAP)</h3></div><div style="display:contents" dir="ltr"><table id="e16fee04-2769-4608-9c74-82fb7417471a" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="7a9f7432-1d28-449a-84e0-c135978ec585"><th id="Ze_&lt;" class="simple-table-header-color simple-table-header">#</th><th id="Ro^V" class="simple-table-header-color simple-table-header">Screen</th><th id="lbb?" class="simple-table-header-color simple-table-header">Figma Node</th><th id="jWjf" class="simple-table-header-color simple-table-header">Mô tả</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="5c02a3cd-66b1-41cb-96aa-034290aef756"><td id="Ze_&lt;" class="">30</td><td id="Ro^V" class="">IAP Paywall</td><td id="lbb?" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=1496-2612&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=1496-2612&amp;m=dev</a></td><td id="jWjf" class="">Màn hình nâng cấp Premium (360×916)</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h3 id="f6520355-d199-4105-a030-464ff8aacb16" class="">3.7 System &amp; Misc</h3></div><div style="display:contents" dir="ltr"><table id="b83b35bc-524b-4981-a4ff-d5d6f6bb1e69" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="35c75935-2a0f-4acc-98a2-9eaa3af77092"><th id="sLxd" class="simple-table-header-color simple-table-header">#</th><th id="HN\@" class="simple-table-header-color simple-table-header">Screen</th><th id="&lt;AKa" class="simple-table-header-color simple-table-header">Figma Node</th><th id="mj^C" class="simple-table-header-color simple-table-header">Mô tả</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="94fc04f8-2589-4395-bd46-7a5e471867cf"><td id="sLxd" class="">31</td><td id="HN\@" class="">Menu</td><td id="&lt;AKa" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=34-890&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=34-890&amp;m=dev</a></td><td id="mj^C" class="">Side menu / drawer</td></tr></div><div style="display:contents" dir="ltr"><tr id="81a7fdaa-ccda-4b60-8da3-1f9d9febfe0e"><td id="sLxd" class="">32</td><td id="HN\@" class="">Quit App Dialog</td><td id="&lt;AKa" class=""><a href="https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=1504-9353&amp;m=dev">https://www.figma.com/design/nAAoe3SwialcLbH6lZUkJs/AI-Chatbot-Lite?node-id=1504-9353&amp;m=dev</a></td><td id="mj^C" class="">Dialog xác nhận thoát</td></tr></div><div style="display:contents" dir="ltr"><tr id="834fee74-4a1a-4175-a1b4-9b5869a11427"><td id="sLxd" class="">33</td><td id="HN\@" class="">Scrim</td><td id="&lt;AKa" class=""></td><td id="mj^C" class="">Overlay modal</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="67caa605-1e12-4a50-b303-eca68a279781" class=""><strong>Tổng cộng:</strong> 33 màn hình chính (chưa tính các biến thể state).</p></div><div style="display:contents" dir="auto"><hr id="222dfb7a-ee24-458a-a5cd-d72cd8531ce9"/></div><div style="display:contents" dir="auto"><h2 id="23f3706a-f5c5-4862-826c-a9d68f11f9c3" class="">4. Functional Requirements</h2></div><div style="display:contents" dir="auto"><h3 id="2a18f747-846c-4410-bc16-fcdf4b26204e" class="">FR-1. Splash &amp; Language Selection</h3></div><div style="display:contents" dir="auto"><ul id="8aa4a5c4-d1c9-4445-b9e8-9f3ef7a75514" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-1.1</strong> Hiển thị splash tối đa 30s (tính thời gian thực sự user đang dùng app, không tính thời gian user để app xuống background) trong khi khởi tạo Remote Config, Ads, Billing.</li></ul></div><div style="display:contents" dir="auto"><ul id="81b7f77f-d3f0-46c7-a131-c8510b476383" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-1.2</strong> Lần đầu chạy:<div style="display:contents" dir="auto"><ul id="33c0e759-5cc8-80d5-bed8-e3c205f7a56c" class="bulleted-list"><li style="list-style-type:circle">Nếu user chưa pass màn chọn ngôn ngữ ⇒ điều hướng tới <em>Select Language</em></li></ul></div><div style="display:contents" dir="auto"><ul id="33c0e759-5cc8-80ca-8649-d5a16cc0555b" class="bulleted-list"><li style="list-style-type:circle">Nếu user chưa pass màn Onboarding ⇒ điều hướng tới Onboarding</li></ul></div><div style="display:contents" dir="auto"><ul id="33c0e759-5cc8-80e5-b49c-c98b1402f3a9" class="bulleted-list"><li style="list-style-type:circle">Nếu user chưa pass màn IAP ⇒ điều hướng tới màn IAP.</li></ul></div><div style="display:contents" dir="auto"><ul id="33c0e759-5cc8-80b7-aaf2-dc3be9e1f8a7" class="bulleted-list"><li style="list-style-type:circle">Các lần sau: vào Home.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="a6fa8945-07f8-4c3b-8730-f1659464431c" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-1.3</strong> Danh sách ngôn ngữ hỗ trợ lấy từ resource, mặc định ngôn ngữ hệ thống.</li></ul></div><div style="display:contents" dir="auto"><ul id="f8cd58d0-4f31-4596-ab31-94c9faf4ac48" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-1.4</strong> Lựa chọn ngôn ngữ được lưu qua <code>AppLocalesMetadataHolderService + Shared Preference</code></li></ul></div><div style="display:contents" dir="auto"><ul id="33c0e759-5cc8-800e-81cc-f4ebd14ff5e7" class="bulleted-list"><li style="list-style-type:disc">FR-1.5 Khi user ấn chọn ngôn ngữ + button confirm (trên toolbar) thì chuyển sang màn Onboarding + ghi nhận là user đã pass màn Language (cái này đã xử lý ở module core)</li></ul></div><div style="display:contents" dir="auto"><h3 id="e1f48b66-96e4-4dbf-99ad-3f556296d28e" class="">FR-2. Onboarding</h3></div><div style="display:contents" dir="auto"><ul id="5ab76462-f413-4be3-afa4-634e6e2f7f93" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-2.1</strong> Gồm 3 trang slide giới thiệu tính năng, có nút Next.</li></ul></div><div style="display:contents" dir="auto"><ul id="07264682-d391-4e91-a272-ce7309c3a70e" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-2.2</strong> Sau trang 2, hiển thị Native Ad Full Screen (nếu Remote Config bật).</li></ul></div><div style="display:contents" dir="auto"><ul id="ddf45cd9-8acc-46fe-a8f0-ef98d99d02c7" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-2.3</strong> Sau Native Ad, hiện màn onboarding thứ 3</li></ul></div><div style="display:contents" dir="auto"><ul id="69d1bfe0-6293-4552-84c4-3b0b9890e914" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-2.4</strong> Onboarding chỉ chạy 1 lần, khi user ấn “next” ở màn OB3 thì tức là đã pass màn Onboarding; trạng thái lưu trong Shared Preference (đã handle ở module core).</li></ul></div><div style="display:contents" dir="auto"><h3 id="99369901-6cfb-406e-abe6-67beb042434d" class="">FR-3. Chat</h3></div><div style="display:contents" dir="auto"><ul id="9c834f80-c265-44ca-ac97-57fc266890d3" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-3.1</strong> Màn hình New Conversation là entry point chính sau onboarding (hoặc sau IAP nếu IAP được enable).</li></ul></div><div style="display:contents" dir="auto"><ul id="e81dd2ac-9a8c-4ce1-a72c-9e3732cf46b6" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-3.2</strong> Hiển thị header: tên AI model hiện tại (có thể tap để mở <em>Select AI Model</em>), nút menu, nút new Conversation.</li></ul></div><div style="display:contents" dir="auto"><ul id="a6b3a1f6-799b-4b34-8ded-3bc6c58ff87a" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-3.3</strong> State <strong>Blank</strong>: hiển thị greeting, &quot;Select AI Profile&quot; chip (có 3 AI profile có built-in là Math Solver, Legal Advice, Content Writing), danh sách suggestion cards.</li></ul></div><div style="display:contents" dir="auto"><ul id="17d3f326-5c32-4c04-84ec-2847f097d73b" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-3.4</strong> Input bar: nhập text, nút đính kèm (mở Select Media / Take Photo), nút gửi.</li></ul></div><div style="display:contents" dir="auto"><ul id="4bd02884-313a-46d7-8e4a-858acb3d0b06" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-3.5</strong> Khi đang gõ: chuyển sang trạng thái <em>Inputting</em>, nút gửi enabled khi có nội dung.</li></ul></div><div style="display:contents" dir="auto"><ul id="5df69537-566a-4c45-8e2b-12e7978cf1c1" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-3.6</strong> Gửi tin nhắn → gọi API LLM, hiển thị typing indicator, stream hoặc append response.</li></ul></div><div style="display:contents" dir="auto"><ul id="5570f41f-2c7f-4e77-9592-518758e7711c" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-3.7</strong> Hỗ trợ đính kèm nhiều ảnh trong 1 tin nhắn; preview thumbnail trước khi gửi. Số lượng ảnh được phép đính kèm phải có remote config (default hiện tại có giá trị 1):<div style="display:contents" dir="auto"><ul id="33d0e759-5cc8-80b1-b068-cdb32a829d11" class="bulleted-list"><li style="list-style-type:circle">Dung lượng &lt; 10mb</li></ul></div><div style="display:contents" dir="auto"><ul id="33d0e759-5cc8-80ae-ba07-c3400e010b59" class="bulleted-list"><li style="list-style-type:circle">Chỉ hỗ trợ ảnh hoặc pdf</li></ul></div><div style="display:contents" dir="auto"><ul id="33d0e759-5cc8-8033-9fb3-ca7a8b1d6ac0" class="bulleted-list"><li style="list-style-type:circle">Nếu là PDF thì thêm điều kiện &lt; 20 pages</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="8866f13e-30c2-4a94-b3bb-0e6c51d6bf66" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-3.8</strong> Đếm số tin nhắn free-tier (phải có remote config, default là 2) ⇒ User mới cài app sẽ có số tin nhắn free-tier (lấy từ remote config, default là 2); khi đạt giới hạn → hiển thị state <em>Reach The Limit</em> và CTA mở “Watch Ads”. Bấm Watch Ads:<div style="display:contents" dir="auto"><ul id="33c0e759-5cc8-8088-8e11-d692030be934" class="bulleted-list"><li style="list-style-type:circle">Lần đầu sẽ hiện Rewarded Ads. Khi user xem xong ads sẽ được thêm 2 free tier message.</li></ul></div><div style="display:contents" dir="auto"><ul id="33c0e759-5cc8-8050-9c18-c85570bf1120" class="bulleted-list"><li style="list-style-type:circle">Sau 3 lần, tức lần thứ 4, trước khi hiện Rewarded Ads thì hiện dialog hỏi user mua IAP không (xem Figma)</li></ul></div><div style="display:contents" dir="auto"><ul id="33c0e759-5cc8-80df-8551-d095a2ac9d89" class="bulleted-list"><li style="list-style-type:circle">Tiếp tục logic như vậy nhưng lần này sẽ là sau 4 lần, 5 lần, 6 lần…10 lần thì lại reset về sau 3 lần sẽ hiện dialog mua IAP</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="c510c827-92fe-4490-b690-1dd13435b979" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-3.9</strong> Có thể đổi AI model giữa cuộc hội thoại</li></ul></div><div style="display:contents" dir="auto"><ul id="da2b1c66-43e1-4e26-9ade-a33019bee645" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-3.10</strong> Lưu conversation vào Room (<code>ConversationEntity</code>, <code>MessageEntity</code>).</li></ul></div><div style="display:contents" dir="auto"><h3 id="c8cc46db-c695-47f5-b0fb-05aeff0d1575" class="">FR-4. Select AI Model</h3></div><div style="display:contents" dir="auto"><ul id="be2c97d3-b363-49de-bf58-38bd2023140a" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-4.1</strong> Hiển thị danh sách model khả dụng (tên, mô tả ngắn, badge Free/Premium).</li></ul></div><div style="display:contents" dir="auto"><ul id="3afb2321-1440-4bb2-bedf-0494a1e3271c" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-4.2</strong> Model Premium chỉ chọn được khi user đã mua IAP; ngược lại mở Paywall.</li></ul></div><div style="display:contents" dir="auto"><ul id="2b141148-a75d-419d-8ce6-8b6a4f66dc99" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-4.3</strong> Lựa chọn model được lưu cho conversation hiện tại.</li></ul></div><div style="display:contents" dir="auto"><h3 id="cea8e4ea-49aa-4ded-a1c1-0d0800dc15a2" class="">FR-5. AI Profile</h3></div><div style="display:contents" dir="auto"><blockquote id="d19d776e-be71-4dc1-bc82-0849c27a2fed" class=""><strong>Lưu ý thuật ngữ:</strong> Figma gọi thực thể này là &quot;AI Profile&quot; ở màn hình Build và &quot;AI Skill&quot; ở Settings Management. Đây là <strong>cùng một thực thể</strong>. SRS và code dùng thống nhất tên <strong>AI Profile</strong> (khớp với <code>AIProfileEntity</code> trong code).</blockquote></div><div style="display:contents" dir="auto"><ul id="3828a008-ca2c-42c4-a8ec-d3b958faef0d" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-5.1</strong> Người dùng có thể tạo AI Profile với: avatar/icon, tên, mô tả, system prompt, model mặc định.</li></ul></div><div style="display:contents" dir="auto"><ul id="d2ac626c-5b80-4318-8f69-dc4add8aa6c6" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-5.2</strong> Form Build AI Profile có 2 state: Empty và Filled; validate bắt buộc tên và system prompt.</li></ul></div><div style="display:contents" dir="auto"><ul id="a4c5d47e-78a6-4a59-8554-35dfb4e9367b" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-5.3</strong> Lưu vào Room trong bảng <code>AIProfileEntity</code></li></ul></div><div style="display:contents" dir="auto"><ul id="142879de-8a1e-4eab-89c3-e965d39dd83a" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-5.4</strong> Khi bắt đầu conversation từ một AI Profile, hệ thống tự động áp dụng system prompt &amp; model mặc định của profile đó.</li></ul></div><div style="display:contents" dir="auto"><ul id="494ebaef-8672-484a-82d9-0adf4968189f" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-5.5</strong> CRUD đầy đủ tại Settings / AI Profile Management: Create, Read (list), Update (Edit screen), Delete.</li></ul></div><div style="display:contents" dir="auto"><ul id="ececd2a6-a664-4ec9-b6d5-4cda705ba5f2" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-5.6</strong> Mặc định có 3 AI Profile là built-in (không cho xoá): Math Solver, Legal Advice, Content Writing</li></ul></div><div style="display:contents" dir="auto"><h3 id="1c3ee449-f30a-4664-92f6-2a87f8c8a5d2" class="">FR-6. Media &amp; Camera</h3></div><div style="display:contents" dir="auto"><ul id="92ccd8c6-473d-43dc-bfca-dfca760707f3" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-6.3</strong> Take Photo: mở camera, xin quyền <code>CAMERA</code>, lưu ảnh vào app cache. (Khi nào thực hiện hành động lưu, ví dụ như lưu AI profile, lưu message thì phải move ảnh từ folder cache sang folder fileDir)</li></ul></div><div style="display:contents" dir="auto"><ul id="9a9c8dee-3e49-4496-8eee-0e7fdce90988" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-6.4</strong> State lỗi: thư viện rỗng, từ chối quyền — hiển thị CTA mở settings.</li></ul></div><div style="display:contents" dir="auto"><h3 id="4eeccc06-8c0a-4225-bb58-8c8e1f82b5a1" class="">FR-7. Settings</h3></div><div style="display:contents" dir="auto"><ul id="32903e46-abee-4d84-864b-05ff171731c9" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-7.1</strong> Entry: Personalization, AI Profile Management, Language, Rate us, Share, Privacy, About.</li></ul></div><div style="display:contents" dir="auto"><ul id="5a87ba63-47f1-401a-a90b-266e0c604cdd" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-7.2</strong> Personalization: custom instruction, lưu vào shared preference cũng được, luôn được append vào content trước khi đẩy lên API </li></ul></div><div style="display:contents" dir="auto"><ul id="3e4f5408-199e-4fa2-a9ab-40fb04c2eb22" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-7.3</strong> AI Profile Management: list CRUD cho thực thể AI Profile (xem FR-5), dialog delete AI Profile, màn Edit dùng chung form với Build AI Profile.</li></ul></div><div style="display:contents" dir="auto"><h3 id="1b05084d-a420-4c7d-8ecd-e11bbf0752a3" class="">FR-8. IAP / Paywall</h3></div><div style="display:contents" dir="auto"><ul id="ad1e3279-194c-4109-82f5-a7da8608cfc4" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-8.1</strong> Màn Paywall hiển thị các gói (Weekly/Monthly/Yearly/Lifetime) từ Google Play Billing.</li></ul></div><div style="display:contents" dir="auto"><ul id="f6f7e79a-972b-4c07-a380-8de82be97584" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-8.2</strong> Kích hoạt khi: tap Premium, chạm limit chat, chọn model Premium.</li></ul></div><div style="display:contents" dir="auto"><ul id="0f078daf-9280-447d-9ad9-b0c2430c6998" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-8.3</strong> Sau khi mua thành công: cập nhật entitlement, ẩn ads, bỏ giới hạn, mở khoá model.</li></ul></div><div style="display:contents" dir="auto"><ul id="922c7268-179d-4f8b-97cf-0001859e12a3" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-8.4</strong> Hỗ trợ Restore Purchase.</li></ul></div><div style="display:contents" dir="auto"><h3 id="24cc99ca-84d1-4da3-b1cb-afa954e5e460" class="">FR-9. Ads</h3></div><div style="display:contents" dir="auto"><ul id="bd189806-2a21-4a13-80dc-d3d72f4d3913" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-9.1</strong> Native Full Screen sau onboarding 2, trước onboarding 3</li></ul></div><div style="display:contents" dir="auto"><ul id="c51c0dcc-70a1-4770-9df9-9a193c641922" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-9.2</strong> Tất cả ads bị vô hiệu khi user Premium.</li></ul></div><div style="display:contents" dir="auto"><ul id="97d2a46a-fdc6-429c-b729-bab1e4dd2f6d" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-9.3</strong> Tần suất &amp; đơn vị ad ID do Firebase Remote Config kiểm soát.</li></ul></div><div style="display:contents" dir="auto"><ul id="33c0e759-5cc8-8099-afa4-e0b0cdf0b3e1" class="bulleted-list"><li style="list-style-type:disc">FR-9.4 Đối với free user chạm limit free chat thì sẽ hiện rewarded ads, mỗi lần xem lại được công thêm 2 free chat</li></ul></div><div style="display:contents" dir="auto"><h3 id="a85df7ac-3a36-459e-9750-176b3353b3e7" class="">FR-10. System</h3></div><div style="display:contents" dir="auto"><ul id="7e32c984-4d64-40f5-ad53-a8944e0a9838" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-10.1</strong> Menu: truy cập Settings, New Conversation, History, Upgrade.</li></ul></div><div style="display:contents" dir="auto"><ul id="234a0fc2-b0cc-49e9-864e-918e5ee1d330" class="bulleted-list"><li style="list-style-type:disc"><strong>FR-10.2</strong> Quit App Dialog: hiện khi nhấn Back ở màn gốc, xác nhận thoát.</li></ul></div><div style="display:contents" dir="auto"><hr id="673286de-3949-47db-9035-f317fdea6da1"/></div><div style="display:contents" dir="auto"><h2 id="274b20ab-1085-4cf6-b4cc-f54c24778695" class="">5. Non-Functional Requirements</h2></div><div style="display:contents" dir="auto"><h3 id="ed850909-aeba-436c-9f7c-b4b82f0a8a06" class="">5.1 Performance</h3></div><div style="display:contents" dir="auto"><ul id="3b05f168-b4ee-470f-a4c1-0ba8a18d5f88" class="bulleted-list"><li style="list-style-type:disc">Cold start ≤ 2s trên thiết bị mid-range (API 28, 4GB RAM).</li></ul></div><div style="display:contents" dir="auto"><ul id="57f004c7-39f4-4a31-9e87-7f325bb2cc1b" class="bulleted-list"><li style="list-style-type:disc">Phản hồi UI ≤ 100ms cho mọi tương tác cục bộ.</li></ul></div><div style="display:contents" dir="auto"><ul id="9a9c6945-adfa-429c-8519-4a081334a2dc" class="bulleted-list"><li style="list-style-type:disc">Stream token từ AI hiển thị real-time (≤ 300ms latency kể từ khi nhận chunk).</li></ul></div><div style="display:contents" dir="auto"><h3 id="fc86efde-2eee-4578-b583-bcd392b1dfcb" class="">5.2 Usability</h3></div><div style="display:contents" dir="auto"><ul id="d16d6088-1708-424e-9b8b-6f70f1efeafe" class="bulleted-list"><li style="list-style-type:disc">Tuân thủ Material 3, hỗ trợ Dark Mode, RTL, font scaling.</li></ul></div><div style="display:contents" dir="auto"><ul id="62722699-6bce-425a-94c9-ae9c5bae1ce7" class="bulleted-list"><li style="list-style-type:disc">Accessibility: content description cho tất cả icon, min touch target 48dp.</li></ul></div><div style="display:contents" dir="auto"><h3 id="f5f983c2-3616-414a-9425-b6b49d336d26" class="">5.3 Reliability</h3></div><div style="display:contents" dir="auto"><ul id="72c2dc89-7884-4265-a610-66e4e3d54ab8" class="bulleted-list"><li style="list-style-type:disc">Crash-free rate ≥ 99.5% (Firebase Crashlytics).</li></ul></div><div style="display:contents" dir="auto"><ul id="16790bbf-32df-4bdf-beb9-9d8379bf153f" class="bulleted-list"><li style="list-style-type:disc">Tin nhắn đã gửi không mất khi app bị kill (persist Room).</li></ul></div><div style="display:contents" dir="auto"><h3 id="b7a50fa4-8b0e-486f-932d-b2c449ae1a25" class="">5.4 Security &amp; Privacy</h3></div><div style="display:contents" dir="auto"><ul id="889d9fe0-2615-4b32-a10f-01752d0e0c6c" class="bulleted-list"><li style="list-style-type:disc">API key AI lưu server-side/obfuscated, không hard-code plain text.</li></ul></div><div style="display:contents" dir="auto"><ul id="81978ae4-605f-4df1-8e1d-a1fda42c0e5e" class="bulleted-list"><li style="list-style-type:disc">Không log nội dung hội thoại.</li></ul></div><div style="display:contents" dir="auto"><ul id="663b53f8-6b4b-413a-a740-681515379a75" class="bulleted-list"><li style="list-style-type:disc">Tuân thủ Google Play Data Safety, có Privacy Policy.</li></ul></div><div style="display:contents" dir="auto"><h3 id="26629d08-9c96-4044-8084-5d24b87e01da" class="">5.5 Localization</h3></div><div style="display:contents" dir="auto"><ul id="eb911785-29bb-47e7-9cfc-3e12d4c26b0f" class="bulleted-list"><li style="list-style-type:disc">Hỗ trợ tối thiểu: English, Vietnamese. Mở rộng theo Remote Config.</li></ul></div><div style="display:contents" dir="auto"><h3 id="157bf906-5770-4838-8423-5112d34c7e98" class="">5.6 Maintainability</h3></div><div style="display:contents" dir="auto"><ul id="aa2aa714-ec0c-4fbf-b459-0e40ef5ceaa3" class="bulleted-list"><li style="list-style-type:disc">Clean Architecture + module hoá theo JellyStudio template.</li></ul></div><div style="display:contents" dir="auto"><ul id="9bf1cd00-838b-45f1-8a0a-b01002c63476" class="bulleted-list"><li style="list-style-type:disc">Unit test coverage ≥ 60% cho domain &amp; data layer.</li></ul></div><div style="display:contents" dir="auto"><h3 id="3d2d1054-2f02-4d9c-be9f-613458d133cd" class="">5.7 Compatibility</h3></div><div style="display:contents" dir="auto"><ul id="2aa2bdf6-5a66-4450-8543-6c34527ca300" class="bulleted-list"><li style="list-style-type:disc">minSdk 26, targetSdk theo bản mới nhất Google Play yêu cầu.</li></ul></div><div style="display:contents" dir="auto"><ul id="a064beb0-7d61-4e5b-8ceb-3c5b3f12849d" class="bulleted-list"><li style="list-style-type:disc">Hỗ trợ cả phone và foldable (responsive Compose).</li></ul></div><div style="display:contents" dir="auto"><hr id="2072b22e-3fb7-4228-943a-27fb4b8d6a99"/></div><div style="display:contents" dir="auto"><h2 id="0ac5f254-4b30-4d34-8b3c-097477302f31" class="">6. Data Model (tổng quan)</h2></div><div style="display:contents" dir="auto"><ul id="f9945785-b22c-4416-bc99-b723a37fc456" class="bulleted-list"><li style="list-style-type:disc"><strong>AIProfileEntity</strong> (id, name, avatar/icon, description, systemPrompt, defaultModelId, isBuiltIn, createdAt, updatedAt) — thực thể duy nhất đại diện cho cả &quot;AI Profile&quot; và &quot;AI Skill&quot; trong Figma. Khớp với tên class trong code.</li></ul></div><div style="display:contents" dir="auto"><ul id="82b9243a-4279-4b53-ac9f-e4f694209f68" class="bulleted-list"><li style="list-style-type:disc"><strong>ConversationEntity</strong> (id, title, aiProfileId?, modelId, createdAt, updatedAt) — một phiên hội thoại (trước đây Figma gọi là &quot;Thread&quot;).</li></ul></div><div style="display:contents" dir="auto"><ul id="5e39dd30-6bf8-475c-848a-890875907df2" class="bulleted-list"><li style="list-style-type:disc"><strong>MessageEntity</strong> (id, conversationId, role [USER/ASSISTANT/SYSTEM], content, attachments, status, createdAt)</li></ul></div><div style="display:contents" dir="auto"><hr id="7a74a95d-c64b-43e7-aab1-7bc6feb00479"/></div><div style="display:contents" dir="auto"><h2 id="daed087c-9b21-4782-a63f-8c5a4eb85a0a" class="">7. External Interfaces</h2></div><div style="display:contents" dir="auto"><ul id="488be876-91a0-4deb-a31a-f5b341e8fa38" class="bulleted-list"><li style="list-style-type:disc"><strong>LLM API:</strong> REST, streaming (SSE) qua Retrofit + OkHttp.</li></ul></div><div style="display:contents" dir="auto"><ul id="d6d1338c-00ca-43bb-a199-b8bec0b04a8d" class="bulleted-list"><li style="list-style-type:disc"><strong>Google Play Billing:</strong> v6+ cho IAP.</li></ul></div><div style="display:contents" dir="auto"><ul id="f4372ecd-734b-4cac-93d9-56cf3f43145c" class="bulleted-list"><li style="list-style-type:disc"><strong>Firebase:</strong> Remote Config, Analytics, Crashlytics.</li></ul></div><div style="display:contents" dir="auto"><ul id="aa40fded-930f-47af-a4f9-069ac3a3ef1d" class="bulleted-list"><li style="list-style-type:disc"><strong>AdMob Mediation:</strong> Native Full Screen.</li></ul></div><div style="display:contents" dir="auto"><hr id="529cab45-b54c-4939-a3aa-f29715c2911e"/></div><div style="display:contents" dir="auto"><h2 id="77e5d386-5bb7-4a65-b882-173001f6e92b" class="">8. Open Questions / TBD</h2></div><div style="display:contents" dir="auto"><ul id="bace6625-b2c2-4f60-8cbb-5c3cc36618bb" class="bulleted-list"><li style="list-style-type:disc">Nhà cung cấp LLM cuối cùng? (OpenAI / Gemini / Claude / multi-provider)</li></ul></div><div style="display:contents" dir="auto"><ul id="8e6e46f5-2d9f-40ef-98b0-9cb73f0368a7" class="bulleted-list"><li style="list-style-type:disc">Chính sách free-tier cụ thể: bao nhiêu tin nhắn/ngày?</li></ul></div><div style="display:contents" dir="auto"><ul id="bf4b478f-4ee3-4c89-8777-61e845b85948" class="bulleted-list"><li style="list-style-type:disc">Có hỗ trợ export hội thoại không?</li></ul></div><div style="display:contents" dir="auto"><ul id="e2d2fa9d-9b3a-4c0d-879d-d7159855874d" class="bulleted-list"><li style="list-style-type:disc">Có cần đồng bộ cloud ở phase 2?</li></ul></div><div style="display:contents" dir="auto"><hr id="458dd9f4-7fdb-4146-850a-4b5894030620"/></div><div style="display:contents" dir="auto"><p id="071fe00b-1873-41db-9cf6-b6eb4136e6d4" class=""><em>Tài liệu sinh tự động từ Figma design bằng Claude Code + Figma MCP, ngày 2026-04-08.</em></p></div><div style="display:contents" dir="auto"><p id="33c0e759-5cc8-8067-b4f7-dae596bd708c" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
